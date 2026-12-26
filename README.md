@@ -107,6 +107,12 @@ meu-repertorio-musical/
 
 ---
 
+## 📸 Evidência de Execução (414 músicas no PostgreSQL)
+
+![Consulta relacional com 414 músicas no pgAdmin 4](screenshots/01-pgadmin-414-songs-query.png)
+
+---
+
 ## 🚀 Como Executar Localmente (Linux + PostgreSQL)
 
 ### 1. Pré-requisitos

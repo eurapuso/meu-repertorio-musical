@@ -107,6 +107,12 @@ meu-repertorio-musical/
 
 ---
 
+## 📸 Execution Evidence (414 songs in PostgreSQL)
+
+![Relational query returning 414 songs in pgAdmin 4](screenshots/01-pgadmin-414-songs-query.png)
+
+---
+
 ## 🚀 Running Locally (Linux + PostgreSQL)
 
 ### 1. Prerequisites
