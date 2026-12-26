@@ -1,0 +1,12 @@
+# Ambiente e credenciais locais
+.env
+
+# Seeds privadas do acervo completo (contêm letras e cifras com direitos autorais)
+db_scripts/seeds/003_seed_songs.sql
+db_scripts/seeds/004_seed_song_relationships.sql
+
+# Arquivos temporários de editores e sistema
+/readme.md
+.DS_Store
+*.swp
+*~

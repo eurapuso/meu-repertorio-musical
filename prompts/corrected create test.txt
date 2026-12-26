@@ -1,0 +1,62 @@
+
+Act as a Senior Data Engineer specialized in PostgreSQL.
+
+[ACTION]
+Create a complete SQL script for PostgreSQL containing the relational data model for a personal Musical Repertoire Management system. Strictly apply Normal Forms (1NF, 2NF, and 3NF) and resolve Many-to-Many (N:M) relationships using junction/associative tables.
+
+[CONTEXT]
+I am migrating a personal collection of over 400 songs previously stored in Notion. Each song can belong to multiple musical genres/styles and can be associated with multiple artists/composers. I need an atomic and scalable database schema that allows flexible querying by any associated style or artist.
+
+[REQUIRED SCHEMA AND TABLES]
+
+1. Artists Table (tbl_artists):
+- id (SERIAL PRIMARY KEY)
+- name_artist (VARCHAR(150) NOT NULL UNIQUE)
+- decade_work (VARCHAR(20)) -- e.g., '1970s', '1980s', 'Present'
+- country_origin (VARCHAR(100)) -- e.g., 'Brazil', 'USA', 'Argentina'
+
+2. Music Styles/Genres Table (tbl_styles):
+- id (SERIAL PRIMARY KEY)
+- name_style (VARCHAR(100) NOT NULL UNIQUE) -- e.g., 'MPB', 'Pop', 'Rock', 'Forró', 'Rezo'
+
+3. Songs Table (tbl_songs):
+- id (SERIAL PRIMARY KEY)
+- title (VARCHAR(200) NOT NULL)
+- energy_level (INT CHECK (energy_level BETWEEN 1 AND 6))
+- well_known (BOOLEAN DEFAULT FALSE)
+- instruments_used (VARCHAR(150)) -- e.g., 'Harmonica D, acoustic guitar', 'Piano'
+- lyrics_chords (TEXT) -- preserving line breaks for chord/lyrics alignment
+- file_path (VARCHAR(255)) -- file path or URL to sheet music/image
+- notes (TEXT)
+
+4. Associative Tables for Many-to-Many (N:M) Relationships:
+- tbl_song_artists:
+  - id (SERIAL PRIMARY KEY)
+  - song_id (INT, FK referencing tbl_songs(id) ON DELETE CASCADE)
+  - artist_id (INT, FK referencing tbl_artists(id) ON DELETE CASCADE)
+
+- tbl_song_styles:
+  - id (SERIAL PRIMARY KEY)
+  - song_id (INT, FK referencing tbl_songs(id) ON DELETE CASCADE)
+  - style_id (INT, FK referencing tbl_styles(id) ON DELETE CASCADE)
+
+5. Live Performances Table (tbl_events):
+- id (SERIAL PRIMARY KEY)
+- name_event (VARCHAR(150))
+- venue_event (VARCHAR(150))
+- date_event (DATE NOT NULL)
+- notes (TEXT)
+
+6. Setlist Table (tbl_event_songs):
+- id (SERIAL PRIMARY KEY)
+- event_id (INT, FK referencing tbl_events(id) ON DELETE CASCADE)
+- song_id (INT, FK referencing tbl_songs(id) ON DELETE CASCADE)
+- setlist_position (INT)
+- feat (VARCHAR(150)) -- special guest performer for this specific show
+
+[OUTPUT REQUIREMENTS]
+1. Write the DDL statements (CREATE TABLE) in the correct execution order for PostgreSQL (respecting Foreign Key dependencies).
+2. Provide practical INSERT INTO seed statements showing:
+   - A song (e.g., 'Carne e Osso') linked to TWO artists ('Paulinho Moska' and 'Zélia Duncan') and THREE styles ('MPB', 'Pop', 'Rock').
+   - A live performance featuring this song in the setlist with a special guest in the 'feat' field.
+3. Provide an example SQL query (SELECT with JOIN) to fetch all songs tagged with the 'MPB' style.

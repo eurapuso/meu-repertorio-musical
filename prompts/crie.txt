@@ -1,0 +1,61 @@
+Atue como um Engenheiro de Dados sênior especializado em PostgreSQL.
+
+[AÇÃO]
+Crie um script SQL completo para PostgreSQL contendo a modelagem relacional de um sistema de Gestão de Repertório Musical pessoal, aplicando rigorosamente as Formas Normais (1FN, 2FN e 3FN) e resolvendo relacionamentos Muitos-para-Muitos (N:N) através de tabelas associativas.
+
+[CONTEXTO]
+Estou migrando um acervo pessoal de mais de 400 músicas que antes ficava no Notion. Cada música pode pertencer a múltiplos estilos musicais e ter múltiplos artistas/compositores. Preciso de uma estrutura atômica que permita filtrar músicas por qualquer um dos estilos ou artistas associados.
+
+[MODELAGEM E TABELAS REQUERIDAS]
+
+1. Tabela de Artistas/Compositores (tbl_artistas):
+- id (SERIAL PRIMARY KEY)
+- nome_artista (VARCHAR(150) NOT NULL UNIQUE)
+- decada_atuacao (VARCHAR(20)) -- ex: '1970s', '1980s', 'Atual'
+- pais_origem (VARCHAR(100)) -- ex: 'Brasil', 'EUA', 'Argentina'
+
+2. Tabela de Estilos Musicais (tbl_estilos):
+- id (SERIAL PRIMARY KEY)
+- nome_estilo (VARCHAR(100) NOT NULL UNIQUE) -- ex: 'MPB', 'Pop', 'Rock', 'Forró', 'Rezo'
+
+3. Tabela de Músicas (tbl_musicas):
+- id (SERIAL PRIMARY KEY)
+- titulo (VARCHAR(200) NOT NULL)
+- nivel_energia (INT CHECK (nivel_energia BETWEEN 1 AND 6))
+- bem_conhecida (BOOLEAN DEFAULT FALSE)
+- instrumentos_usados (VARCHAR(150)) -- ex: 'Gaita D, violão', 'Piano'
+- letra_cifra (TEXT) -- preservando quebras de linha para visualização
+- caminho_arquivo_cifra (VARCHAR(255)) -- link ou caminho de imagem/partitura
+- observacoes (TEXT)
+
+4. Tabelas Associativas para Relacionamentos Muitos-para-Muitos (N:N):
+- tbl_musica_artistas:
+  - id (SERIAL PRIMARY KEY)
+  - musica_id (INT, FK referenciando tbl_musicas(id) ON DELETE CASCADE)
+  - artista_id (INT, FK referenciando tbl_artistas(id) ON DELETE CASCADE)
+
+- tbl_musica_estilos:
+  - id (SERIAL PRIMARY KEY)
+  - musica_id (INT, FK referenciando tbl_musicas(id) ON DELETE CASCADE)
+  - estilo_id (INT, FK referenciando tbl_estilos(id) ON DELETE CASCADE)
+
+5. Tabela de Apresentações/Shows (tbl_apresentacoes):
+- id (SERIAL PRIMARY KEY)
+- nome_evento (VARCHAR(150))
+- local_evento (VARCHAR(150))
+- data_apresentacao (DATE NOT NULL)
+- notas_performance (TEXT)
+
+6. Tabela do Setlist do Show (tbl_show_musicas):
+- id (SERIAL PRIMARY KEY)
+- apresentacao_id (INT, FK referenciando tbl_apresentacoes(id) ON DELETE CASCADE)
+- musica_id (INT, FK referenciando tbl_musicas(id) ON DELETE CASCADE)
+- ordem_execucao (INT) -- posição no setlist
+- feat (VARCHAR(150)) -- participação especial no show
+
+[REQUISITOS DE SAÍDA]
+1. Escreva os comandos DDL (CREATE TABLE) na ordem correta de execução para PostgreSQL.
+2. Forneça exemplos práticos de INSERT INTO ilustrando:
+   - Uma música (ex: 'Carne e Osso') associada a DOIS artistas ('Paulinho Moska' e 'Zélia Duncan') e a TRÊS estilos ('MPB', 'Pop', 'Rock').
+   - Uma apresentação com essa música no setlist e um convidado no campo feat.
+3. Demonstre uma consulta SQL (SELECT com JOIN) buscando todas as músicas do estilo 'MPB'.
